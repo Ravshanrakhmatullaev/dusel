@@ -5,6 +5,7 @@ Foydalanish: python test_db.py "host=/tmp port=5433 dbname=ci_test user=postgres
 Barcha test kirishlari SINOV bazasida bajariladi; haqiqiy (production) baza tegilmaydi.
 """
 import json, sys, time, uuid, threading, hashlib, re
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 import psycopg
 
@@ -415,14 +416,16 @@ check("T15b Tezlik cheklovi: bitta xodim juda ko'p so'rov yuborsa to'xtatiladi (
 rpc(AD, "ci_set_contingency_code", "1234567890")
 rpc(AD, "ci_contingency_device_set", "sup-device-0001")
 cg = rpc(G1, "ci_contingency", "sup-device-0001"); cw = rpc(S1, "ci_contingency", "other-device-01"); cr = rpc(S1, "ci_contingency", "sup-device-0001")
-e_gate_off = err(G1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "sup-device-0001", "2026-11-25T10:00:00+05:00")
-e_sup_off = err(S1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "other-device-01", "2026-11-25T10:00:00+05:00")
+_now = datetime.now(timezone.utc).replace(microsecond=0)
+OFF_A, OFF_B, OFF_INV = [(_now - timedelta(minutes=m)).isoformat() for m in (60, 59, 120)]
+e_gate_off = err(G1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "sup-device-0001", OFF_A)
+e_sup_off = err(S1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "other-device-01", OFF_A)
 check("T19a Oflayn kirishni darvoza xodimi yoki belgilanmagan qurilma yubora olmaydi; kod faqat belgilangan nazoratchi qurilmasiga beriladi",
       not cg["allowed"] and not cw["allowed"] and cr["allowed"] and cr["alg"] == "PBKDF2-SHA256" and cr["iter"] >= 100000
       and e_gate_off == "CONTINGENCY_DEVICE_ONLY" and e_sup_off == "CONTINGENCY_DEVICE_ONLY", (cg, cw.get("allowed"), e_gate_off, e_sup_off))
 rpc(G1, "ci_admit", str(uuid.uuid4()), U(8001), "G1", "dev-1")                     # aloqa uzilgan paytda boshqa darvoza onlayn kiritgan
-off_ok = rpc(S1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "sup-device-0001", "2026-11-25T10:00:00+05:00")
-off_conf = rpc(S1, "ci_admit", str(uuid.uuid4()), U(8001), "G1", "sup-device-0001", "2026-11-25T10:01:00+05:00")
+off_ok = rpc(S1, "ci_admit", str(uuid.uuid4()), U(8000), "G1", "sup-device-0001", OFF_A)
+off_conf = rpc(S1, "ci_admit", str(uuid.uuid4()), U(8001), "G1", "sup-device-0001", OFF_B)
 cfc = sql("select source from checkin.review_cases where ticket_no='08001'")[0][0]
 check("T19 Nazoratli oflayn yozuvlar keyin sinxronlanadi: allaqachon kirgan bilet 'OFFLINE_CONFLICT' holatiga tushadi",
       off_ok["decision"] == "ADMITTED" and off_conf["decision"] == "DENIED_ALREADY_ADMITTED" and cfc == "OFFLINE_CONFLICT", cfc)
@@ -487,8 +490,8 @@ d1 = rpc(I1, "ci_inventory_scan", str(uuid.uuid4()), rb2, U(9100), None, "SCANNE
 d2 = rpc(I1, "ci_inventory_scan", str(uuid.uuid4()), rb2, U(9100), None, "SCANNER", "inv-dev-1", None)
 d3 = rpc(I1, "ci_inventory_scan", str(uuid.uuid4()), rb2, U(9100), None, "SCANNER", "inv-dev-1", None)
 rid_off = str(uuid.uuid4())
-o1 = rpc(I1, "ci_inventory_scan", rid_off, rb2, U(9101), None, "CAMERA", "inv-dev-1", "2026-11-25T09:00:00+05:00")
-o2 = rpc(I1, "ci_inventory_scan", rid_off, rb2, U(9101), None, "CAMERA", "inv-dev-1", "2026-11-25T09:00:00+05:00")
+o1 = rpc(I1, "ci_inventory_scan", rid_off, rb2, U(9101), None, "CAMERA", "inv-dev-1", OFF_INV)
+o2 = rpc(I1, "ci_inventory_scan", rid_off, rb2, U(9101), None, "CAMERA", "inv-dev-1", OFF_INV)
 check("T10i Bir xil bilet 3 marta → kuzatuv 1→2→3, qarorsiz takrorlar nusxa emas (1 qog'oz, 2 kutilmoqda), birinchi takror darhol belgilanadi; oflayn navbat qayta yuborsa kuzatuv ko'paymaydi",
       (d1["observation_no"], d2["observation_no"], d3["observation_no"]) == (1, 2, 3) and d3["confirmed_copies"] == 1 and d3["pending_repeats"] == 2
       and not d1["needs_verdict"] and d2["needs_verdict"] and not d1["first_duplicate"] and d2["first_duplicate"] and not d3["first_duplicate"]

@@ -37,17 +37,17 @@
  {
   "name": "T05 Birinchi ruxsatli kirish muvaffaqiyatli (ENTRY APPROVED)",
   "ok": true,
-  "detail": "{'row': 6, 'kind': 'BLITCHER', 'seat': 3, 'type': 'TICKET', 'zone': 'Blitcher (1-qavat)', 'sector': 'A202', 'status': 'ADMITTED', 'seat_key': 'BLITCHER:A202:6:3', 'open_case': None, 'ticket_no': '00330', 'open_flags': [], 'admitted_at': '26.11.2026 12:00:03', 'admitted_by': 'gate1@test.local', 'print_sheet': 55, 'distribution': 'UNKNOWN', 'admitted_gate': 'G1', 'inventory_copies': 0, 'inventory_pe"
+  "detail": "{'row': 6, 'kind': 'BLITCHER', 'seat': 3, 'type': 'TICKET', 'zone': 'Blitcher (1-qavat)', 'sector': 'A202', 'status': 'ADMITTED', 'seat_key': 'BLITCHER:A202:6:3', 'open_case': None, 'ticket_no': '00330', 'open_flags': [], 'admitted_at': '10.12.2026 18:45:55', 'admitted_by': 'gate1@test.local', 'print_sheet': 55, 'distribution': 'UNKNOWN', 'admitted_gate': 'G1', 'inventory_copies': 0, 'inventory_pe"
  },
  {
   "name": "T05b Kirish yozuvi: darvoza, qurilma, xodim, vaqt (Asia/Tashkent)",
   "ok": true,
-  "detail": "('G1', 'dev-1', '9c5be476-ceb5-496b-a7f9-86effdf93029')"
+  "detail": "('G1', 'dev-1', 'e5da32de-4fa6-40ec-9b3f-a967a9df936f')"
  },
  {
   "name": "T06 Ikkinchi kirish bloklanadi (boshqa URL formati bilan ham — bitta bilet holati)",
   "ok": true,
-  "detail": "{'at': '26.11.2026 12:00:03', 'replay': False, 'case_id': 1, 'message': None, 'decision': 'DENIED_ALREADY_ADMITTED', 'previous': {'at': '26.11.2026 12:00:03', 'by': 'gate1@test.local', 'gate': 'G1'}, 'credential': {'row': 6, 'kind': 'BLITCHER', 'seat': 3, 'type': 'TICKET', 'zone': 'Blitcher (1-qavat)', 'sector': 'A202', 'status': 'ADMITTED', 'seat_key': 'BLITCHER:A202:6:3', 'open_case': 1, 'ticket"
+  "detail": "{'at': '10.12.2026 18:45:55', 'replay': False, 'case_id': 1, 'message': None, 'decision': 'DENIED_ALREADY_ADMITTED', 'previous': {'at': '10.12.2026 18:45:55', 'by': 'gate1@test.local', 'gate': 'G1'}, 'credential': {'row': 6, 'kind': 'BLITCHER', 'seat': 3, 'type': 'TICKET', 'zone': 'Blitcher (1-qavat)', 'sector': 'A202', 'status': 'ADMITTED', 'seat_key': 'BLITCHER:A202:6:3', 'open_case': 1, 'ticket"
  },
  {
   "name": "T06b Takroriy skanlar bitta ko'rib chiqish holatiga yig'iladi (avtomatik ayblov yo'q, nazoratchiga yuboriladi)",
@@ -162,12 +162,12 @@
  {
   "name": "T14 Ikki nazoratchi bir zaxira joyni parallel band qilmoqchi — faqat 1 ta muvaffaqiyat",
   "ok": true,
-  "detail": "['SEAT_NOT_AVAILABLE', 'RESERVED', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE']"
+  "detail": "['SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'RESERVED', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE', 'SEAT_NOT_AVAILABLE']"
  },
  {
   "name": "T07r Almashtirish bileti: taxmin qilib bo'lmaydigan token (144 bit), bazada faqat xeshi",
   "ok": true,
-  "detail": "DUSELR1:ocKs…"
+  "detail": "DUSELR1:JEwE…"
  },
  {
   "name": "T07s Almashtirish bileti bir marta kiritadi, ikkinchisi bloklanadi",
@@ -192,7 +192,7 @@
  {
   "name": "T13c Sig'imdan oshadigan almashtirish bloklanadi → 'ESCALATED_NO_SEAT'; sig'im avtomatik oshirilmaydi",
   "ok": true,
-  "detail": "({'error': 'CAPACITY_EXCEEDED', 'case_id': 1, 'message': \"Ruxsat etilgan sig'im to'lgan — tashkilotchi qarori kerak\"}, 'ESCALATED_NO_SEAT')"
+  "detail": "({'error': 'CAPACITY_EXCEEDED', 'case_id': 926, 'message': \"Ruxsat etilgan sig'im to'lgan — tashkilotchi qarori kerak\"}, 'ESCALATED_NO_SEAT')"
  },
  {
   "name": "T13j O'rnini bosuvchi almashtirish: asl bilet bekor, yangi QR o'sha joyda bir marta kiradi, ruxsatlar 11 222 da qoladi",
@@ -252,7 +252,7 @@
  {
   "name": "T12d Allaqachon kiritilgan biletni nazoratchi ham qayta kirita olmaydi (faqat almashtirish orqali)",
   "ok": true,
-  "detail": "TICKET_NOT_ADMISSIBLE"
+  "detail": "CASE_NOT_FOUND_OR_CLOSED"
  },
  {
   "name": "T05d Kirish rasman ochilmaguncha hech kim kiritilmaydi",
@@ -282,7 +282,7 @@
  {
   "name": "T16 Barcha muhim amallar audit jurnalida; xesh-zanjir butun",
   "ok": true,
-  "detail": "([], {'ok': True, 'head': '0f62f27f2715eeca76e3fb4cd5db73315d1b4cf1dd6373618a90ab4404cffd63', 'checked': 1037})"
+  "detail": "([], {'ok': True, 'head': '91f7275fa8c1c0ad100469152e46a34c2fdd7db7bd2b30cb2c74e6654a6292ef', 'checked': 1037})"
  },
  {
   "name": "T16b Audit va kirish yozuvlarini o'zgartirish/o'chirish bloklangan",
@@ -357,7 +357,7 @@
  {
   "name": "T10j 11737 ta inventar skani (barcha 11 222 + dublikatlar + eski URL formatlari + kupon + almashtirish QR): kirish holati, hodisalar, holatlar va almashtirishlar O'ZGARMADI",
   "ok": true,
-  "detail": "{'recorded': 11735, 'seconds': 28.0, 'events': 1000}"
+  "detail": "{'recorded': 11735, 'seconds': 31.3, 'events': 1000}"
  },
  {
   "name": "T22 Migratsiyalarni qayta qo'llash xavfsiz: biletlar, kirish holati (admission_open), sig'im o'zgarmaydi",

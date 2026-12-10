@@ -105,7 +105,7 @@ html[data-type="none"] .err{display:block}
       </div>
       <div class="err" role="alert">
         <h1>Kupon topilmadi</h1>
-        <p>Havolada 4 xonali GOLD kupon raqami bo'lishi kerak:<br><code>0001</code>–<code>2000</code>.<br>Kupondagi QR kodni qayta skanerlang.</p>
+        <p>Havolada 4 xonali GOLD kupon raqami bo'lishi kerak:<br><code>0001</code>–<code>2100</code>.<br>Kupondagi QR kodni qayta skanerlang.</p>
       </div>
     </div>
   </article>
@@ -113,8 +113,8 @@ html[data-type="none"] .err{display:block}
 </main>
 <script>
 (function(){
-  // GOLD kupon sahifasi: faqat /gold?code=NNNN (0001–2000); bilet, GAL va boshqa kupon turi bu yerda hech qachon ko'rsatilmaydi
-  var T={gold:{max:2000,name:'GOLD',prize:'10 TA AVTOMOBIL',hero:'assets/coupon/gold_hero.webp',alt:"Sovg'a avtomobillar"}};
+  // GOLD kupon sahifasi: faqat /gold?code=NNNN (0001–2100); bilet, GAL va boshqa kupon turi bu yerda hech qachon ko'rsatilmaydi
+  var T={gold:{max:2100,name:'GOLD',prize:'10 TA AVTOMOBIL',hero:'assets/coupon/gold_hero.webp',alt:"Sovg'a avtomobillar"}};
   var q=new URLSearchParams(location.search);
   var type='gold', code=q.get('code')||'';   // tur yo'ldan: /gold — 'type' parametri e'tiborga olinmaydi
   var c=Object.prototype.hasOwnProperty.call(T,type)?T[type]:null;

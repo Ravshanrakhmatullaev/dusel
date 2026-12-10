@@ -21,7 +21,7 @@ Kupon QR'lari alohida sahifaga olib boradi — bilet tizimiga tegmaydi:
 |---|---|---|---|---|
 | Konsert bileti | `https://dusel.pages.dev/ticket?code=NNNNN` | 5 xona | 00001–11222 | `ticket.html` |
 | GAL vaucher | `https://dusel.pages.dev/gal?code=NNNN` | 4 xona | 0001–1000 | `gal.html` |
-| GOLD kupon | `https://dusel.pages.dev/gold?code=NNNN` | 4 xona | 0001–2000 | `gold.html` |
+| GOLD kupon | `https://dusel.pages.dev/gold?code=NNNN` | 4 xona | 0001–2100 | `gold.html` |
 | SILVER kupon | `https://dusel.pages.dev/silver?code=NNNN` | 4 xona | 0001–4000 | `silver.html` |
 
 Har sahifa faqat o'z yo'li, kod uzunligi va diapazonini qabul qiladi; noto'g'ri kodda **o'sha sahifaning o'zida** xato ko'rsatiladi — boshqa mahsulotga hech qachon yo'naltirilmaydi.

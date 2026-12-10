@@ -37,6 +37,29 @@ for (const [u, exp] of [['https://dusel.pages.dev/gold?code=0001', 'GOLD'], ['ht
   await p.goto(u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
   ok(`Kupon/vaucher ${u} o'zgarmagan`, (await p.locator('body').innerText()).includes(exp));
 }
+// GOLD/SILVER diapazonlari: GOLD 0001–2100 (10.12.2026 dan, qo'shimcha 2001–2100), SILVER 0001–4000 — chegaradan tashqari "topilmadi"
+async function coupon(path) {
+  const resp = await p.goto('https://dusel.pages.dev' + path, { waitUntil: 'load', timeout: 30000 });
+  return { status: resp && resp.status(), ...(await p.evaluate(() => ({ t: document.documentElement.getAttribute('data-type'), num: document.getElementById('num')?.textContent, prize: document.getElementById('prize')?.textContent, title: document.title }))) };
+}
+for (const [path, type, valid] of [
+  ['/gold?code=0001', 'gold', true], ['/gold?code=1000', 'gold', true], ['/gold?code=2000', 'gold', true], ['/gold?code=2001', 'gold', true],
+  ['/gold?code=2050', 'gold', true], ['/gold?code=2099', 'gold', true], ['/gold?code=2100', 'gold', true],
+  ['/gold?code=2101', 'gold', false], ['/gold?code=0000', 'gold', false], ['/gold?code=02001', 'gold', false],
+  ['/silver?code=0001', 'silver', true], ['/silver?code=4000', 'silver', true], ['/silver?code=4001', 'silver', false]]) {
+  const r = await coupon(path); const code = path.split('=')[1];
+  const good = valid ? (r.status === 200 && r.t === type && r.num === code && r.prize === (type === 'gold' ? '10 TA AVTOMOBIL' : '100 TA CHET ELGA SAYOHAT')) : (r.status === 200 && r.t === 'none');
+  ok(`${path} → ${valid ? type.toUpperCase() + ' kupon ' + code : '"topilmadi"'}`, good, JSON.stringify(r));
+  if (path === '/gold?code=2100') await p.screenshot({ path: `${out}/gold_2100.png` });
+}
+{ // yangi 100 ta GOLD QR manzilining har biri production'da ochiladi
+  const bad = [];
+  for (let i = 2001; i <= 2100; i++) {
+    const c = String(i).padStart(4, '0'); const r = await coupon('/gold?code=' + c);
+    if (!(r.status === 200 && r.t === 'gold' && r.num === c && r.prize === '10 TA AVTOMOBIL')) bad.push(c);
+  }
+  ok('Yangi GOLD QR 2001–2100: 100/100 production\'da to\'g\'ri raqam va «10 TA AVTOMOBIL»', bad.length === 0, bad.length ? 'xato: ' + bad.slice(0, 10).join(',') : '100/100');
+}
 const pc = await p.goto('https://dusel.pages.dev/checkin', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(600);
 ok('Production /checkin hali yo\'q (tasdiqsiz chiqarilmagan)', pc.status() === 404 || /Sahifa topilmadi/.test(await p.locator('body').innerText()), `HTTP ${pc.status()}`);
 // staging preview: sahifa yuklanadi, CSP xatosiz

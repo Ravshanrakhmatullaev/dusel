@@ -49,3 +49,10 @@ Kupon yo'li `/coupon` + 4 xonali raqam + `type`; bilet yo'li `/` + 5 xonali raqa
 2. Tirajdan oldin 1 varaqni bosib, telefon bilan QR skanerlash va kesishni sinash tavsiya etiladi.
 3. Sahifa statik: kupon turi va raqamini ko'rsatadi, haqiqiyligini tasdiqlamaydi.
 4. Production sahifani bu muhitdan to'g'ridan-to'g'ri ochib bo'lmadi (tarmoq cheklovi); tekshiruv bir xil fayllarda lokal + Cloudflare deploy statusi orqali.
+
+## Qo'shimcha tiraj: GOLD 2001–2100 (10.12.2026)
+
+- 100 ta yangi GOLD kupon, QR: `https://dusel.pages.dev/gold?code=2001` … `2100`. Master'ga 2001–2100 qatorlari qo'shildi (eski 0001–2000 qatorlari bayt-baybayt o'zgarmagan; SILVER fayliga tegilmagan).
+- Bosma fayl: `DUSEL_COUPON_GOLD_2001-2100_PRINT.pdf` — 17 varaq 450×320 mm (16 to'liq + oxirgi varaqda 4 kupon, 2 slot oq), avvalgi tiraj bilan bir xil format (QR v4-M 17 mm, Montserrat Bold, K100, ISO Coated v2, kesish belgilari).
+- Yaratish: `tools/coupon_build_gold_extra.py` (coupon_build.py funksiyalaridan foydalanadi, unga tegmaydi). QA: `tools/coupon_qa_gold_extra.py` — 32/32 PASS (`qa_gold_2001-2100.json`).
+- Sayt: `gold.html` chegarasi `max:2100` (faqat raqam diapazoni; sovg'a matni «10 TA AVTOMOBIL» va dizayn o'zgarmagan).

@@ -1,0 +1,162 @@
+[
+ {
+  "name": "GOLD master: 2100 qator, ustunlar TYPE/COUPON_NUMBER/QR_URL",
+  "ok": true,
+  "detail": "2100"
+ },
+ {
+  "name": "GOLD master: 0001–2100 ketma-ket, takrorsiz",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "GOLD master: barcha URL = /gold?code=NNNN",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "GOLD master: oxirgi 100 qator = yangi 2001–2100",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "SILVER master: 4000 qator, o'zgarmagan (0001–4000)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Yangi 100 QR payload noyob (100/100)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Yangi QR'lar eski GOLD 0001–2000 bilan kesishmaydi",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Yangi QR'lar SILVER 0001–4000 bilan kesishmaydi",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Bilet master 11222 ta, yangi QR'lar biletlar bilan kesishmaydi",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Yangi QR'lar GAL (/gal) va bilet (/ticket, /?code=) yo'llariga tushmaydi",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "GOLD jami 2100 noyob payload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Alohida CSV: 100 qator = master'dagi yangi qatorlar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "XLSX = CSV (100 qator, raqam matn)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "100 PNG QR dekod = kutilgan URL (984×984, 300 dpi — avvalgidek)",
+  "ok": true,
+  "detail": "{((984, 984), (299.9994, 299.9994))}"
+ },
+ {
+  "name": "100 SVG QR dekod = kutilgan URL",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "QR parametrlari avvalgidek: versiya 4 (33 modul + 4 modul chet = 41), xato tuzatish M",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "ZIP: 100 SVG + 100 PNG + CSV, butun",
+  "ok": true,
+  "detail": "201 fayl"
+ },
+ {
+  "name": "PRINT: 17 varaq (16 to'liq + 1 oxirgi)",
+  "ok": true,
+  "detail": "17"
+ },
+ {
+  "name": "PRINT: barcha varaqlar 450×320 mm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "PRINT: layout 100 kupon, raqamlar 2001–2100 ketma-ket",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "PRINT: har kuponda raqam 2 joyda (QR osti '№:' + koreshok 'Kupon №:') va layout bilan mos",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "name": "PRINT: oxirgi varaqda 4 kupon (2101+ yo'q)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "PRINT: shrift Montserrat Bold embed (subset)",
+  "ok": true,
+  "detail": "{'UGPQMX+Montserrat Bold'}"
+ },
+ {
+  "name": "PRINT: OutputIntent ISO Coated v2 (ECI) bor",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "PRINT: QR o'lchami 17 mm (avvalgidek)",
+  "ok": true,
+  "detail": "{17.0}"
+ },
+ {
+  "name": "PRINT: PDF ichidagi 100 QR dekod = o'z raqami (300 dpi)",
+  "ok": true,
+  "detail": "100 noyob, 4s"
+ },
+ {
+  "name": "PRINT: PDF ichidagi 100 QR dekod = o'z raqami (150 dpi)",
+  "ok": true,
+  "detail": "100 noyob, 4s"
+ },
+ {
+  "name": "PRINT: QR va raqamlar K100 (0 0 0 1 k)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Dizayn: 16 to'liq varaq o'zgaruvchi zonadan tashqari designer GOLD sahifasi bilan bir xil (yozuv '10 TA AVTOMOBIL' ham)",
+  "ok": true,
+  "detail": "max farq 0, >2 piksel: 0"
+ },
+ {
+  "name": "Oxirgi varaq: 4 kupon dizayni bir xil, 5–6 slot oq (bo'sh)",
+  "ok": true,
+  "detail": "max farq 0, oq min 255"
+ },
+ {
+  "name": "Geometriya: QR, '№:' qatori, 'Kupon №:' joylashuvi eski varaq bilan aynan bir xil",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Eski tiraj varag'i bilan (o'zgaruvchi zonadan tashqari, kesish belgilari bilan) piksel farqi yo'q",
+  "ok": true,
+  "detail": "max farq 0"
+ }
+]
